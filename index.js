@@ -1,17 +1,20 @@
 'use strict';
 
-const {
-  name,
-  version,
-} = require('./package');
+const { readFile } = require('fs/promises');
+const path = require('path');
 
 module.exports = {
-  locals({
+  async locals({
     repoSlug,
     travisCi,
     appveyor,
     renovate,
   }) {
+    let {
+      name,
+      version,
+    } = JSON.parse(await readFile(path.join(__dirname, 'package.json')));
+
     return {
       name,
       version,
