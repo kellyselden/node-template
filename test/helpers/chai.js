@@ -1,7 +1,6 @@
-'use strict';
+import { use } from 'chai';
+import chaiFs from '@crowdstrike/chai-fs';
 
-const chai = require('chai');
+use(chaiFs);
 
-chai.use(require('@crowdstrike/chai-fs'));
-
-module.exports = chai;
+export * from 'chai';

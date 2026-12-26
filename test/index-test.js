@@ -1,14 +1,16 @@
-'use strict';
-
-const { describe } = require('./helpers/mocha');
-const { expect } = require('./helpers/chai');
-const path = require('path');
-const { readFile } = require('fs/promises');
-const {
-  emberInit: _emberInit,
+import { describe } from './helpers/mocha.js';
+import { expect } from './helpers/chai.js';
+import path from 'node:path';
+import { readFile } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
+import {
+  emberInit as _emberInit,
   setUpBlueprintMocha,
-} = require('ember-cli-update-test-helpers');
-const klaw = require('klaw');
+} from 'ember-cli-update-test-helpers';
+import klaw from 'klaw';
+
+// `import.meta.dirname` needs Node 22.16, older than our engines floor
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 const fixturesDir = path.resolve(__dirname, 'fixtures');
 

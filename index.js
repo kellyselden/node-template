@@ -1,7 +1,4 @@
-'use strict';
-
-const { readFile } = require('fs/promises');
-const path = require('path');
+import { readFile } from 'node:fs/promises';
 
 async function locals({
   repoSlug,
@@ -12,7 +9,7 @@ async function locals({
   let {
     name,
     version,
-  } = JSON.parse(await readFile(path.join(__dirname, 'package.json')));
+  } = JSON.parse(await readFile(new URL('./package.json', import.meta.url)));
 
   return {
     name,
@@ -72,7 +69,7 @@ function files() {
   return files;
 }
 
-module.exports = {
-  locals,
+export {
   files,
+  locals,
 };
