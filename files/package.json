@@ -6,11 +6,11 @@
   "author": "Kelly Selden",
   "license": "MIT",
   "devDependencies": {
-    "@kellyselden/eslint-config": "^2.5.0",
+    "@kellyselden/eslint-config": "^4.0.0",
     "<%= name %>": "<%= version %>",
-    "chai": "^4.5.0",
+    "chai": "^5.3.3",
     "eslint": "^9.34.0",
-    "mocha": "^11.7.1",
-    "mocha-helpers": "^11.0.1"
+    "mocha": "^12.0.3",
+    "mocha-helpers": "^12.1.0"
   }
 }
