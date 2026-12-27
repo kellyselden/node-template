@@ -1,6 +1,6 @@
 {
   "name": "@kellyselden/node-template",
-  "version": "7.10.0",
+  "version": "8.0.0",
   "description": "My Node.js template using ember-cli-update",
   "keywords": [
     "ember-blueprint"
