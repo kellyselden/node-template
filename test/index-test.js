@@ -3,6 +3,7 @@
 const { describe } = require('./helpers/mocha');
 const { expect } = require('./helpers/chai');
 const path = require('path');
+const { readFile } = require('fs/promises');
 const {
   emberInit: _emberInit,
   setUpBlueprintMocha,
@@ -10,6 +11,10 @@ const {
 const klaw = require('klaw');
 
 const fixturesDir = path.resolve(__dirname, 'fixtures');
+
+async function readJson(filePath) {
+  return JSON.parse(await readFile(filePath));
+}
 
 async function emberInit({
   args = [],
@@ -66,9 +71,9 @@ describe(function() {
     let {
       name,
       version,
-    } = require('../package');
+    } = await readJson(path.resolve(__dirname, '../package.json'));
 
-    expect(require(path.join(cwd, 'package')).devDependencies)
+    expect((await readJson(path.join(cwd, 'package.json'))).devDependencies)
       .to.have.property(name, version);
 
     expect(path.join(cwd, 'README.md'))
