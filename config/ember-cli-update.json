@@ -3,7 +3,7 @@
   "packages": [
     {
       "name": "standard-node-template",
-      "version": "8.0.0",
+      "version": "8.1.0",
       "blueprints": [
         {
           "name": "standard-node-template",
@@ -22,7 +22,7 @@
     },
     {
       "name": "@kellyselden/node-template",
-      "version": "7.8.0",
+      "version": "7.9.0",
       "blueprints": [
         {
           "name": "@kellyselden/node-template",
